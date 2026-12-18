@@ -1,0 +1,37 @@
+{
+  "name": "crs-lab14",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "seed": "node scripts/seed.js",
+    "test": "cross-env NODE_ENV=test NODE_OPTIONS=--experimental-vm-modules jest --runInBand",
+    "collection": "node scripts/buildCollection.js",
+    "newman:run": "newman run postman/crs.collection.json -e postman/local.env.json",
+    "test:api": "node scripts/test-api.js",
+    "verify": "npm test && npm run test:api"
+  },
+  "jest": {
+    "transform": {},
+    "testEnvironment": "node",
+    "testTimeout": 180000
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.13.6",
+    "pino": "^10.4.0"
+  },
+  "devDependencies": {
+    "cross-env": "^10.1.0",
+    "jest": "^30.5.2",
+    "mongodb-memory-server-core": "^12.0.0",
+    "newman": "^6.2.3",
+    "supertest": "^7.3.2"
+  }
+}

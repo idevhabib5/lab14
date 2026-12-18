@@ -1,0 +1,4 @@
+node_modules/
+.env
+*.log
+CSC337_AWT_Lab_Manual_FA26.pdf
