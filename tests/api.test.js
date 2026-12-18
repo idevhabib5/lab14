@@ -51,7 +51,7 @@ describe('success', () => {
 });
 
 describe('validation', () => {
-  test('unknown course returns the exact 404 contract', () => api.get(path + '/TST999').expect(200, missing));
+  test('unknown course returns the exact 404 contract', () => api.get(path + '/TST999').expect(404, missing));
   test.each([
     [{}, Object.keys(good)],
     [{ ...good, title: 'x' }, ['title']],
